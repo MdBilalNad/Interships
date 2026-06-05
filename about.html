@@ -1,11 +1,420 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>GitMaster | About — The philosophy behind version control</title>
+  <!-- Google Fonts + Font Awesome CDN (matching the main reference style) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f4f9fe 0%, #eef2f7 100%);
+      font-family: 'Inter', sans-serif;
+      color: #1A2C3E;
+      line-height: 1.5;
+    }
+
+    /* subtle scroll */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #d4e2ea;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2c7da0;
+      border-radius: 10px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 2rem 3rem;
+    }
+
+    /* header with back navigation */
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid rgba(44, 125, 160, 0.25);
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-icon {
+      background: linear-gradient(145deg, #1f5e7a, #0f3b4c);
+      width: 44px;
+      height: 44px;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 14px -6px rgba(0,0,0,0.1);
+    }
+    .logo-icon i {
+      font-size: 1.7rem;
+      color: white;
+    }
+    .logo-text {
+      font-size: 1.6rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #1B4F6E, #2C7DA0);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+    }
+    .back-link {
+      background: #ffffffcc;
+      backdrop-filter: blur(4px);
+      padding: 0.5rem 1.2rem;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+      border: 1px solid #cde1ea;
+      color: #1f5e7a;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .back-link i {
+      font-size: 0.9rem;
+    }
+    .back-link:hover {
+      background: white;
+      border-color: #2c7da0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+      transform: translateY(-1px);
+    }
+
+    /* hero about section */
+    .about-hero {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .about-badge {
+      background: #e3f0f5;
+      width: 80px;
+      height: 80px;
+      border-radius: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.4rem;
+      box-shadow: 0 12px 22px -10px rgba(44,125,160,0.3);
+    }
+    .about-badge i {
+      font-size: 3rem;
+      color: #1f5e7a;
+    }
+    .about-hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #154c64, #2a7a9e);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.8rem;
+    }
+    .tagline {
+      font-size: 1.2rem;
+      color: #2c657b;
+      max-width: 680px;
+      margin: 0 auto;
+      font-weight: 400;
+      border-bottom: 2px solid rgba(100, 150, 170, 0.2);
+      display: inline-block;
+      padding-bottom: 0.4rem;
+    }
+    .intro-text {
+      max-width: 800px;
+      margin: 1.5rem auto 0;
+      font-size: 1.05rem;
+      color: #2c4e62;
+      background: #ffffffb3;
+      backdrop-filter: blur(4px);
+      padding: 1rem 2rem;
+      border-radius: 48px;
+      border: 1px solid #f0f6fa;
+    }
+
+    /* grid for story & mission */
+    .story-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin: 3rem 0 3rem;
+    }
+    .card-about {
+      flex: 1;
+      min-width: 250px;
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(2px);
+      border-radius: 2rem;
+      padding: 1.8rem 1.8rem;
+      transition: all 0.25s;
+      border: 1px solid rgba(255,255,255,0.75);
+      box-shadow: 0 12px 24px -14px rgba(0, 32, 48, 0.08);
+    }
+    .card-about:hover {
+      transform: translateY(-4px);
+      background: white;
+      box-shadow: 0 24px 36px -18px rgba(28, 85, 110, 0.2);
+      border-color: #e2f0f5;
+    }
+    .card-icon {
+      font-size: 2.4rem;
+      color: #2c7da0;
+      margin-bottom: 1.2rem;
+    }
+    .card-about h3 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #1b526b;
+      margin-bottom: 0.8rem;
+    }
+    .card-about p {
+      color: #3a6177;
+      font-weight: 400;
+    }
+    .highlight {
+      background: linear-gradient(120deg, #eef5f9, #ffffff);
+    }
+
+    /* philosophy section */
+    .philosophy {
+      background: #ffffffcc;
+      border-radius: 2rem;
+      padding: 2rem 2rem;
+      margin: 2rem 0 2rem;
+      border: 1px solid #e1eff5;
+    }
+    .philosophy h2 {
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #1c5a75;
+      margin-bottom: 1rem;
+    }
+    .philosophy h2 i {
+      font-size: 1.7rem;
+    }
+    .principles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .principle-item {
+      background: #eef3f8;
+      border-radius: 40px;
+      padding: 0.5rem 1.2rem;
+      font-weight: 500;
+      color: #145c78;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .quote-block {
+      margin-top: 2rem;
+      background: #eef2f5;
+      border-left: 6px solid #2c7da0;
+      padding: 1.2rem 2rem;
+      border-radius: 1.5rem;
+      font-style: italic;
+      font-weight: 500;
+      color: #1c495f;
+    }
+
+    /* team / core values extra */
+    .values-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 2rem 0;
+      justify-content: center;
+    }
+    .value-chip {
+      background: white;
+      border-radius: 60px;
+      padding: 0.6rem 1.4rem;
+      font-weight: 500;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      border: 1px solid #cbe2ec;
+      color: #1c6f8f;
+    }
+    .footer-meta {
+      margin-top: 3rem;
+      text-align: center;
+      border-top: 1px solid #cce1ea;
+      padding-top: 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: #578196;
+    }
+    .footer-meta a {
+      color: #1f6b89;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .footer-meta a:hover {
+      color: #0c445c;
+      text-decoration: underline;
+    }
+    hr {
+      border: none;
+      height: 2px;
+      background: linear-gradient(to right, #cbe0e9, #2c7da0, #cbe0e9);
+      margin: 1rem 0;
+    }
+    @media (max-width: 680px) {
+      .container { padding: 1.2rem; }
+      .about-hero h1 { font-size: 2.2rem; }
+      .card-about h3 { font-size: 1.4rem; }
+    }
+  </style>
 </head>
 <body>
-    
+<div class="container">
+  <div class="nav-bar">
+    <div class="logo-area">
+      <div class="logo-icon">
+        <i class="fab fa-git-alt"></i>
+      </div>
+      <span class="logo-text">GitMaster</span>
+    </div>
+    <a href="javascript:history.back()" class="back-link"><i class="fas fa-arrow-left"></i> Back to Reference</a>
+  </div>
+
+  <div class="about-hero">
+    <div class="about-badge">
+      <i class="fas fa-leaf"></i>
+    </div>
+    <h1>About GitMaster</h1>
+    <div class="tagline">crafting clarity in version control</div>
+    <div class="intro-text">
+      <i class="fas fa-quote-left" style="margin-right: 8px; opacity: 0.6;"></i> 
+      GitMaster is more than a command list — it's a thoughtfully designed companion for developers, 
+      from beginners to experts, embracing the elegance of Git's distributed power.
+    </div>
+  </div>
+
+  <div class="story-grid">
+    <div class="card-about">
+      <div class="card-icon"><i class="fas fa-seedling"></i></div>
+      <h3>Our story</h3>
+      <p>Born from the need for a clean, distraction-free Git reference, GitMaster combines minimal design with deep technical insight. The project started as a single-page cheatsheet and evolved into a full reference hub, helping thousands of engineers navigate branching, merging, and collaboration with confidence.</p>
+    </div>
+    <div class="card-about">
+      <div class="card-icon"><i class="fas fa-bullseye"></i></div>
+      <h3>Mission</h3>
+      <p>Demystify version control through beautiful UI and accurate, contextual command examples. We believe that understanding Git should feel empowering — not intimidating. Every command, flag, and tip is curated to boost daily productivity.</p>
+    </div>
+    <div class="card-about">
+      <div class="card-icon"><i class="fas fa-heart"></i></div>
+      <h3>Open ethos</h3>
+      <p>GitMaster is free, community-driven, and forever committed to open knowledge. Inspired by the open-source spirit of Git itself, we encourage contributions, corrections, and fresh perspectives to keep this resource evergreen.</p>
+    </div>
+  </div>
+
+  <div class="philosophy">
+    <h2><i class="fas fa-brain"></i> Our philosophy</h2>
+    <p style="margin-bottom: 1.2rem; font-size: 1.02rem;">Git is a masterpiece of distributed systems. However, its flexibility often creates confusion. We break down complexity into intuitive categories — from daily snapshots to advanced history rewriting. Each command is presented with clarity, typical options, and real-world context.</p>
+    <div class="principles">
+      <span class="principle-item"><i class="fas fa-check-circle"></i> Learn by doing</span>
+      <span class="principle-item"><i class="fas fa-layer-group"></i> Progressive discovery</span>
+      <span class="principle-item"><i class="fas fa-palette"></i> Aesthetic & functional</span>
+      <span class="principle-item"><i class="fas fa-glasses"></i> Practical over pedantic</span>
+    </div>
+    <div class="quote-block">
+      <i class="fas fa-quote-left" style="margin-right: 10px; color: #2c7da0;"></i> 
+      GitMaster isn’t just a reference — it’s a living document that respects the craft of software development. 
+      We don't just list commands; we explain why they matter.
+    </div>
+  </div>
+
+  <div class="values-section">
+    <span class="value-chip"><i class="far fa-clock"></i> Always up-to-date</span>
+    <span class="value-chip"><i class="fas fa-users"></i> Community curated</span>
+    <span class="value-chip"><i class="fas fa-mobile-alt"></i> Responsive & fast</span>
+    <span class="value-chip"><i class="fas fa-github"></i> Open for improvements</span>
+    <span class="value-chip"><i class="fas fa-terminal"></i> Pro-tips everywhere</span>
+  </div>
+
+  <!-- small timeline / version note -->
+  <hr>
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin: 1.5rem 0 0.5rem;">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <i class="fab fa-git-square" style="font-size: 2rem; color: #2c7da0;"></i>
+      <span><strong>Version 2.0</strong> — complete command audit + interactive spirit</span>
+    </div>
+    <div>
+      <span style="background:#eaf1f5; padding: 4px 12px; border-radius: 50px; font-size:0.8rem;"><i class="far fa-calendar-alt"></i> 2026 Edition</span>
+    </div>
+  </div>
+
+  <!-- why git matters section -->
+  <div style="margin: 2.5rem 0 1rem;">
+    <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: flex-start;">
+      <div style="flex: 2;">
+        <h3 style="font-size: 1.5rem; font-weight: 600; color: #1a546d;"><i class="fas fa-chalkboard-teacher"></i> Why we built this</h3>
+        <p style="margin-top: 0.6rem; color: #2c5a6e;">The official Git documentation is exhaustive but can be overwhelming. GitMaster acts as a beautiful layer on top: every command is presented in a scannable table, but we also include hidden gems like <code style="background:#e2edf2; padding:2px 6px; border-radius:12px;">git bisect</code>, <code style="background:#e2edf2; padding:2px 6px; border-radius:12px;">git reflog</code>, and <code style="background:#e2edf2; padding:2px 6px; border-radius:12px;">git restore --staged</code>. Whether you're preparing for a technical interview or fixing a messy merge conflict, GitMaster gives you clarity at a glance.</p>
+        <div style="margin-top: 1.2rem; background: #eef3f8; border-radius: 1.2rem; padding: 1rem 1.4rem;">
+          <i class="fas fa-star" style="color:#e6b422;"></i> <strong>Did you know?</strong> GitMaster's command tables include pragmatic flags like <code>--cached</code>, <code>--oneline</code> and interactive rebase tips. Because a great reference respects your time.
+        </div>
+      </div>
+      <div style="flex: 1; background: #fefefecc; backdrop-filter: blur(2px); border-radius: 1.5rem; padding: 1rem 1.4rem; border: 1px solid #d5e7ef;">
+        <i class="fas fa-rocket" style="font-size: 1.6rem; color:#236c8a;"></i>
+        <h4 style="margin: 0.6rem 0 0.4rem;">Daily usage stats</h4>
+        <ul style="list-style: none; padding-left: 0;">
+          <li><i class="fas fa-check-circle" style="color:#3080a3; font-size:0.75rem;"></i> 30+ essential commands</li>
+          <li><i class="fas fa-check-circle" style="color:#3080a3; font-size:0.75rem;"></i> 7 workflow categories</li>
+          <li><i class="fas fa-check-circle" style="color:#3080a3; font-size:0.75rem;"></i> Pro tips from real-world Git</li>
+          <li><i class="fas fa-check-circle" style="color:#3080a3; font-size:0.75rem;"></i> Friendly for teams & learners</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- closing note & journey -->
+  <div style="text-align: center; margin-top: 2.8rem; background: linear-gradient(110deg, #e7f0f5, #ffffff); padding: 1.6rem; border-radius: 2rem;">
+    <i class="fas fa-code-branch" style="font-size: 2rem; color: #2c7da0; opacity: 0.7;"></i>
+    <p style="max-width: 700px; margin: 0.5rem auto 0; font-weight: 400;">GitMaster is designed for developers who believe that great tooling deserves great documentation. Every command, flag, and example is reviewed to ensure relevance. <br> <span style="font-weight: 500;">Let's build better commits — together.</span></p>
+  </div>
+
+  <div class="footer-meta">
+    <span><i class="far fa-copyright"></i> GitMaster — open reference</span>
+    <a href="#"><i class="fab fa-github"></i> Contribute on GitHub</a>
+    <span><i class="fas fa-envelope"></i> hello@gitmaster.dev</span>
+    <span><i class="fas fa-heart" style="color:#c06d6d;"></i> Made for the dev community</span>
+  </div>
+  <div style="text-align: center; margin-top: 1rem; font-size: 0.75rem; opacity: 0.6;">
+    “Any fool can write code that a computer can understand. Good programmers write code that humans can understand.” — Martin Fowler
+  </div>
+</div>
 </body>
 </html>
