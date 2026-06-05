@@ -1,14 +1,439 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <p>My name is Bilal</p>
-    <h1>Bilal's GIT</h1>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>GitMaster | Elegant Git Command Reference</title>
+  <!-- Google Fonts + Simple Icons (Font Awesome CDN) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
+    body {
+      background: linear-gradient(145deg, #f6f9fc 0%, #eef2f5 100%);
+      font-family: 'Inter', sans-serif;
+      color: #1A2C3E;
+      line-height: 1.4;
+      scroll-behavior: smooth;
+    }
+
+    /* custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #d9e2e9;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2c7da0;
+      border-radius: 10px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem 2rem 3rem;
+    }
+
+    /* header area */
+    .hero {
+      text-align: center;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+    .badge-icon {
+      background: #0b3b4f;
+      width: 70px;
+      height: 70px;
+      border-radius: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+      box-shadow: 0 15px 30px -12px rgba(0, 32, 64, 0.25);
+      background: linear-gradient(135deg, #1f5e7a, #0f3b4c);
+    }
+    .badge-icon i {
+      font-size: 2.5rem;
+      color: white;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+    }
+    h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #1B4F6E, #2C7DA0);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+    .subhead {
+      font-size: 1.2rem;
+      color: #3c6578;
+      max-width: 650px;
+      margin: 0 auto;
+      font-weight: 400;
+      border-bottom: 2px solid rgba(44, 125, 160, 0.2);
+      display: inline-block;
+      padding-bottom: 0.4rem;
+    }
+    .description {
+      margin-top: 1rem;
+      color: #4b6f86;
+      font-size: 1rem;
+      font-weight: 400;
+    }
+
+    /* category grid */
+    .cmd-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .category-card {
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(2px);
+      border-radius: 2rem;
+      box-shadow: 0 12px 28px -8px rgba(0, 32, 48, 0.08);
+      transition: all 0.25s ease;
+      border: 1px solid rgba(255,255,255,0.7);
+      overflow: hidden;
+    }
+    .category-card:hover {
+      box-shadow: 0 20px 32px -12px rgba(28, 85, 110, 0.15);
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.85);
+    }
+
+    .category-header {
+      background: white;
+      padding: 1.2rem 2rem;
+      border-bottom: 1px solid #e2edf2;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .category-header i {
+      font-size: 1.8rem;
+      color: #2c7da0;
+      background: #e3f0f5;
+      padding: 8px;
+      border-radius: 18px;
+    }
+    .category-header h2 {
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: #1a495e;
+      letter-spacing: -0.01em;
+    }
+    .category-desc {
+      margin-left: auto;
+      font-size: 0.8rem;
+      background: #eef3f7;
+      padding: 4px 12px;
+      border-radius: 40px;
+      color: #2c6079;
+      font-weight: 500;
+    }
+
+    /* table style */
+    .cmd-table-wrapper {
+      overflow-x: auto;
+      padding: 0 0.5rem 0.5rem 0.5rem;
+    }
+    .cmd-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.9rem;
+    }
+    .cmd-table th {
+      text-align: left;
+      padding: 1rem 1rem 0.8rem 1.5rem;
+      font-weight: 600;
+      color: #1f5e7a;
+      border-bottom: 2px solid #cbdbe2;
+      background-color: #fefefe;
+      font-size: 0.85rem;
+      letter-spacing: 0.3px;
+    }
+    .cmd-table td {
+      padding: 0.9rem 1rem 0.9rem 1.5rem;
+      border-bottom: 1px solid #e8f0f4;
+      vertical-align: top;
+      background-color: #ffffffc9;
+    }
+    .cmd-table tr:last-child td {
+      border-bottom: none;
+    }
+    .cmd-name {
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-weight: 600;
+      color: #1e5a74;
+      background: #eef3f8;
+      display: inline-block;
+      padding: 0.2rem 0.7rem;
+      border-radius: 28px;
+      font-size: 0.85rem;
+      letter-spacing: -0.2px;
+    }
+    .cmd-desc {
+      color: #2e4e62;
+      font-weight: 500;
+      font-size: 0.88rem;
+    }
+    .cmd-options {
+      color: #608b9e;
+      font-size: 0.8rem;
+      font-family: monospace;
+      max-width: 280px;
+      line-height: 1.35;
+    }
+    .note-badge {
+      background: #e9f1f5;
+      border-radius: 16px;
+      padding: 0.2rem 0.6rem;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #2f708b;
+      display: inline-block;
+      margin-top: 5px;
+    }
+
+    @media (max-width: 780px) {
+      .container {
+        padding: 1.2rem;
+      }
+      h1 { font-size: 2.3rem; }
+      .category-header h2 { font-size: 1.3rem; }
+      .cmd-table th, .cmd-table td {
+        padding: 0.7rem 0.8rem;
+      }
+      .cmd-name {
+        font-size: 0.75rem;
+      }
+    }
+
+    /* footer */
+    .footer-note {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #5a7f92;
+      border-top: 1px solid #cde1e9;
+      padding-top: 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .footer-note span i {
+      margin-right: 6px;
+      color: #2c7da0;
+    }
+    .tip-box {
+      background: #e4f0f5;
+      border-radius: 28px;
+      padding: 0.3rem 1rem;
+      font-weight: 500;
+    }
+
+    .glow-text {
+      background: linear-gradient(120deg, #1d5a74, #3080a3);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    a {
+      text-decoration: none;
+    }
+  </style>
 </head>
 <body>
-    
+<div class="container">
+  <div class="hero">
+    <div class="badge-icon">
+      <i class="fab fa-git-alt"></i>
+    </div>
+    <h1>GitMaster <span style="font-weight: 400;">—</span> <span class="glow-text">command reference</span></h1>
+    <div class="subhead">master version control with elegance</div>
+    <div class="description">
+      <i class="fas fa-terminal" style="margin-right: 6px;"></i> Essential Git commands • clean layout • pro tips
+    </div>
+  </div>
+
+  <div class="cmd-grid">
+    <!-- 1. Setup & Config -->
+    <div class="category-card">
+      <div class="category-header">
+        <i class="fas fa-cog"></i>
+        <h2>Setup, Config & Project Creation</h2>
+        <div class="category-desc"><i class="fas fa-wrench"></i> first steps</div>
+      </div>
+      <div class="cmd-table-wrapper">
+        <table class="cmd-table">
+          <thead>
+            <tr><th>Command</th><th>Description</th><th>Common options / notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="cmd-name">git init</span></td><td class="cmd-desc">Initialize new empty repository</td><td class="cmd-options">—</td></tr>
+            <tr><td><span class="cmd-name">git clone &lt;url&gt;</span></td><td class="cmd-desc">Clone remote repository locally</td><td class="cmd-options">git clone &lt;url&gt; &lt;dir&gt;</td></tr>
+            <tr><td><span class="cmd-name">git config</span></td><td class="cmd-desc">Set user name, email, preferences</td><td class="cmd-options">--global, --local, --list</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 2. Basic Workflow -->
+    <div class="category-card">
+      <div class="category-header">
+        <i class="fas fa-pen-fancy"></i>
+        <h2>Basic Workflow & Snapshots</h2>
+        <div class="category-desc"><i class="fas fa-save"></i> stage + commit</div>
+      </div>
+      <div class="cmd-table-wrapper">
+        <table class="cmd-table">
+          <thead><tr><th>Command</th><th>Description</th><th>Common options / notes</th></tr></thead>
+          <tbody>
+            <tr><td><span class="cmd-name">git status</span></td><td class="cmd-desc">Show working tree status</td><td class="cmd-options">-s (short)</td></tr>
+            <tr><td><span class="cmd-name">git add &lt;file&gt;</span></td><td class="cmd-desc">Stage changes for next commit</td><td class="cmd-options">. (all), -u (modified/deleted)</td></tr>
+            <tr><td><span class="cmd-name">git commit</span></td><td class="cmd-desc">Record staged changes</td><td class="cmd-options">-m "msg", -a (auto stage tracked)</td></tr>
+            <tr><td><span class="cmd-name">git rm &lt;file&gt;</span></td><td class="cmd-desc">Remove file from working tree & index</td><td class="cmd-options">--cached (keep local)</td></tr>
+            <tr><td><span class="cmd-name">git mv &lt;old&gt; &lt;new&gt;</span></td><td class="cmd-desc">Move/rename file, stage change</td><td class="cmd-options">—</td></tr>
+            <tr><td><span class="cmd-name">git restore &lt;file&gt;</span></td><td class="cmd-desc">Discard unstaged changes</td><td class="cmd-options">--staged (unstage only)</td></tr>
+            <tr><td><span class="cmd-name">git clean</span></td><td class="cmd-desc">Remove untracked files</td><td class="cmd-options">-n (dry-run), -f (force)</td></tr>
+            <tr><td><span class="cmd-name">git diff</span></td><td class="cmd-desc">Show changes between commits / working dir</td><td class="cmd-options">--staged, --cached</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 3. Branching & Merging -->
+    <div class="category-card">
+      <div class="category-header">
+        <i class="fas fa-code-branch"></i>
+        <h2>Branching & Merging</h2>
+        <div class="category-desc"><i class="fas fa-random"></i> parallel universes</div>
+      </div>
+      <div class="cmd-table-wrapper">
+        <table class="cmd-table">
+          <thead><tr><th>Command</th><th>Description</th><th>Common options / notes</th></tr></thead>
+          <tbody>
+            <tr><td><span class="cmd-name">git branch</span></td><td class="cmd-desc">List, create or delete branches</td><td class="cmd-options">-d &lt;branch&gt;, -m &lt;old&gt; &lt;new&gt;</td></tr>
+            <tr><td><span class="cmd-name">git switch &lt;branch&gt;</span></td><td class="cmd-desc">Switch to existing branch</td><td class="cmd-options">-c &lt;new&gt; (create and switch)</td></tr>
+            <tr><td><span class="cmd-name">git checkout &lt;branch&gt;</span></td><td class="cmd-desc">Switch branches / restore files</td><td class="cmd-options">-b &lt;branch&gt; (create new)</td></tr>
+            <tr><td><span class="cmd-name">git merge &lt;branch&gt;</span></td><td class="cmd-desc">Integrate changes from other branch</td><td class="cmd-options">--no-ff, --squash</td></tr>
+            <tr><td><span class="cmd-name">git mergetool</span></td><td class="cmd-desc">Run merge conflict resolution tool</td><td class="cmd-options">—</td></tr>
+            <tr><td><span class="cmd-name">git stash</span></td><td class="cmd-desc">Save uncommitted changes temporarily</td><td class="cmd-options">pop, list, apply</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 4. Sharing & Updating (remote) -->
+    <div class="category-card">
+      <div class="category-header">
+        <i class="fas fa-cloud-upload-alt"></i>
+        <h2>Sharing & Updating</h2>
+        <div class="category-desc"><i class="fas fa-globe"></i> collaborate</div>
+      </div>
+      <div class="cmd-table-wrapper">
+        <table class="cmd-table">
+          <thead><tr><th>Command</th><th>Description</th><th>Common options / notes</th></tr></thead>
+          <tbody>
+            <tr><td><span class="cmd-name">git remote -v</span></td><td class="cmd-desc">View remote repositories</td><td class="cmd-options">add &lt;name&gt; &lt;url&gt;</td></tr>
+            <tr><td><span class="cmd-name">git fetch &lt;remote&gt;</span></td><td class="cmd-desc">Download objects from remote</td><td class="cmd-options">--all</td></tr>
+            <tr><td><span class="cmd-name">git pull &lt;remote&gt; &lt;branch&gt;</span></td><td class="cmd-desc">Fetch + merge into current branch</td><td class="cmd-options">--rebase (rebase instead of merge)</td></tr>
+            <tr><td><span class="cmd-name">git push &lt;remote&gt; &lt;branch&gt;</span></td><td class="cmd-desc">Upload local commits to remote</td><td class="cmd-options">-u (set upstream), --all, --tags</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 5. History & Debugging -->
+    <div class="category-card">
+      <div class="category-header">
+        <i class="fas fa-history"></i>
+        <h2>History, Inspection & Debugging</h2>
+        <div class="category-desc"><i class="fas fa-search"></i> explore the past</div>
+      </div>
+      <div class="cmd-table-wrapper">
+        <table class="cmd-table">
+          <thead><tr><th>Command</th><th>Description</th><th>Common options / notes</th></tr></thead>
+          <tbody>
+            <tr><td><span class="cmd-name">git log</span></td><td class="cmd-desc">Show commit history</td><td class="cmd-options">--oneline, --graph, --all, --since="3 days ago"</td></tr>
+            <tr><td><span class="cmd-name">git show &lt;commit&gt;</span></td><td class="cmd-desc">Display details of a commit</td><td class="cmd-options">—</td></tr>
+            <tr><td><span class="cmd-name">git blame &lt;file&gt;</span></td><td class="cmd-desc">Show who changed each line</td><td class="cmd-options">-L 10,20</td></tr>
+            <tr><td><span class="cmd-name">git grep "&lt;pattern&gt;"</span></td><td class="cmd-desc">Search codebase</td><td class="cmd-options">-n (line numbers)</td></tr>
+            <tr><td><span class="cmd-name">git bisect</span></td><td class="cmd-desc">Binary search for bug commit</td><td class="cmd-options">start, bad, good, reset</td></tr>
+            <tr><td><span class="cmd-name">git reflog</span></td><td class="cmd-desc">Reference log of HEAD movements</td><td class="cmd-options">Recover lost commits</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 6. Undoing & Rewriting -->
+    <div class="category-card">
+      <div class="category-header">
+        <i class="fas fa-undo-alt"></i>
+        <h2>Undoing & Rewriting History</h2>
+        <div class="category-desc"><i class="fas fa-exclamation-triangle"></i> use with caution</div>
+      </div>
+      <div class="cmd-table-wrapper">
+        <table class="cmd-table">
+          <thead><tr><th>Command</th><th>Description</th><th>Common options / notes</th></tr></thead>
+          <tbody>
+            <tr><td><span class="cmd-name">git reset &lt;commit&gt;</span></td><td class="cmd-desc">Move branch tip, alter staging/workdir</td><td class="cmd-options">--soft, --mixed (default), --hard</td></tr>
+            <tr><td><span class="cmd-name">git revert &lt;commit&gt;</span></td><td class="cmd-desc">Create new commit that undoes changes</td><td class="cmd-options">safe for shared history</td></tr>
+            <tr><td><span class="cmd-name">git commit --amend</span></td><td class="cmd-desc">Replace previous commit</td><td class="cmd-options">combine staged changes</td></tr>
+            <tr><td><span class="cmd-name">git rebase &lt;branch&gt;</span></td><td class="cmd-desc">Reapply commits on top of another tip</td><td class="cmd-options">-i (interactive: squash, reword)</td></tr>
+            <tr><td><span class="cmd-name">git cherry-pick &lt;commit&gt;</span></td><td class="cmd-desc">Apply specific commit to current branch</td><td class="cmd-options">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 7. Tags & Admin -->
+    <div class="category-card">
+      <div class="category-header">
+        <i class="fas fa-tag"></i>
+        <h2>Tags & Advanced Admin</h2>
+        <div class="category-desc"><i class="fas fa-database"></i> maintenance</div>
+      </div>
+      <div class="cmd-table-wrapper">
+        <table class="cmd-table">
+          <thead><tr><th>Command</th><th>Description</th><th>Common options / notes</th></tr></thead>
+          <tbody>
+            <tr><td><span class="cmd-name">git tag</span></td><td class="cmd-desc">List, create, delete tags</td><td class="cmd-options">-a &lt;tagname&gt; (annotated), -d</td></tr>
+            <tr><td><span class="cmd-name">git gc</span></td><td class="cmd-desc">Cleanup & optimize repository</td><td class="cmd-options">--aggressive</td></tr>
+            <tr><td><span class="cmd-name">git archive</span></td><td class="cmd-desc">Create archive of tree</td><td class="cmd-options">--format=zip HEAD</td></tr>
+            <tr><td><span class="cmd-name">git submodule</span></td><td class="cmd-desc">Manage external repositories</td><td class="cmd-options">add, update, init</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- additional pro tips section with a modern hint -->
+  <div class="footer-note">
+    <span><i class="fas fa-lightbulb"></i> Pro-tip: <code class="tip-box" style="background:#eef3f7; padding:2px 8px;">git help -a</code> → all commands</span>
+    <span><i class="fas fa-code-pull-request"></i> daily workflow: <strong>status → add → commit → push</strong></span>
+    <span><i class="fas fa-shield-alt"></i> <code>git revert</code> is safer for shared branches</span>
+  </div>
+  <div style="text-align: center; margin-top: 2rem; font-size: 0.8rem; opacity: 0.7;">
+    <i class="fas fa-terminal"></i> GitMaster — comprehensive reference for developers
+  </div>
+</div>
 </body>
 </html>
